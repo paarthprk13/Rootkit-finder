@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/security_dashboard?stringtype=unspecified
+    username: security_dashboard
+    password: security_dashboard
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  rkhunter:
+    command: "sudo rkhunter --check --report-warnings-only"
+    cronCommand: "sudo rkhunter --cronjob --report-warnings-only"
+    logPath: "/var/log/rkhunter.log"
+    sudoNonInteractive: true
+

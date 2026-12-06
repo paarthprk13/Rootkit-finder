@@ -1,0 +1,19 @@
+﻿# Maven / Java build output
+backend/target/
+*.jar
+*.class
+
+# Node / Frontend
+node_modules/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
